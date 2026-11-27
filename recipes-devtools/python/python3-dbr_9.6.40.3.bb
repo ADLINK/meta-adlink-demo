@@ -12,3 +12,15 @@ inherit pypi setuptools3
 
 INSANE_SKIP:${PN} = "already-stripped"
 
+SETUPTOOLS_BUILD_ARGS += "build_ext -Llib/${TARGET_ARCH}"
+
+do_install:append () {
+    if [ "${BUILD_ARCH}" = "x86_64" ]; then
+        install -d ${D}${PYTHON_SITEPACKAGES_DIR}/dbr
+        install -m 0644 ${B}/lib/aarch64/libDynamicPdf.so ${D}${PYTHON_SITEPACKAGES_DIR}/dbr/
+        install -m 0644 ${B}/lib/aarch64/libDynamLicenseClient.so ${D}${PYTHON_SITEPACKAGES_DIR}/dbr/
+        install -m 0644 ${B}/lib/aarch64/libDynamsoftBarcodeReader.so ${D}${PYTHON_SITEPACKAGES_DIR}/dbr/
+        install -m 0644 ${B}/lib/aarch64/libDynamsoftLicenseClient.so ${D}${PYTHON_SITEPACKAGES_DIR}/dbr/
+    fi
+}
+
