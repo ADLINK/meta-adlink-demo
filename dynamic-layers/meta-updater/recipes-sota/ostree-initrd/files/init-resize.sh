@@ -65,6 +65,7 @@ grep -q smackfs /proc/filesystems && {
 rootdev=$(get_root_arg)
 if [ -n "$rootdev" ]; then
   echo "Resize ${rootdev} before pivot"
+  while [ ! -b ${rootdev} ]; do sleep 0.5; done
   ret=$(parted -s "${rootdev%p*}" resizepart "${rootdev##*p}" 100%)
   ret=$(resize2fs -f "$rootdev")
 fi
